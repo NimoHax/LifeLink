@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
+import AdsterraAds from "@/components/adsterra-ads";
 
 const features = [
   { icon: CircleCheck, title: "Smart To‑Do", text: "Tasks, subtasks, priorities, recurring work and progress in one calm view." },
@@ -57,6 +58,8 @@ export default function Home() {
           <a href="#pricing" onClick={()=>setMenu(false)}>Pricing</a>
         </div>
       </div>}
+
+      <AdsterraAds />
 
       <section id="product" className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-20 md:grid-cols-[1.05fr_.95fr] md:px-8 md:pb-32 md:pt-28">
         <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.65}}>

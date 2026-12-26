@@ -1,0 +1,15 @@
+LifeLink Adsterra update
+========================
+- Adds the supplied Adsterra Popunder, Social Bar, Native Banner, Smartlink and all six banner sizes to the homepage.
+- Banner slots are responsive: 728x90 desktop, 468x60 tablet, 320x50 mobile, plus 300x250, 160x300 and 160x600 placements.
+- Ad scripts are loaded only on the homepage. Banner scripts are loaded sequentially because the supplied embed format uses the global atOptions object.
+- Existing Next.js Suspense and corrected root Dockerfile HEALTHCHECK fixes are retained.
+
+Deploy:
+1. Extract this ZIP.
+2. Replace the repository files with the contents of LifeLink-main (keep the same folder structure).
+3. Commit and push to the connected GitHub branch.
+4. Redeploy in Coolify and hard-refresh the homepage.
+
+Important:
+Ad delivery is controlled by Adsterra and browser/ad-blocker policies. This source includes the supplied placements, but live impressions/rendering cannot be guaranteed from the ZIP alone. Check the browser Network/Console and Adsterra dashboard after deployment.
