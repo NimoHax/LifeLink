@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
+import { AdBanner, NativeAd, SmartlinkAd } from "../components/adsterra";
 
 const features = [
   { icon: CircleCheck, title: "Smart To‑Do", text: "Tasks, subtasks, priorities, recurring work and progress in one calm view." },
@@ -58,6 +59,13 @@ export default function Home() {
         </div>
       </div>}
 
+      <div className="mx-auto hidden max-w-7xl px-5 pt-5 md:block md:px-8">
+        <AdBanner size="728x90" />
+      </div>
+      <div className="mx-auto max-w-7xl px-5 pt-5 md:px-8">
+        <AdBanner size="320x50" className="sm:hidden" />
+      </div>
+
       <section id="product" className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-20 md:grid-cols-[1.05fr_.95fr] md:px-8 md:pb-32 md:pt-28">
         <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.65}}>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 text-xs text-white/65">
@@ -105,6 +113,10 @@ export default function Home() {
         </motion.div>
       </section>
 
+      <div className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
+        <NativeAd />
+      </div>
+
       <section id="features" className="border-y border-white/7 bg-white/[.018]">
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-8">
           <div className="max-w-2xl"><p className="text-xs uppercase tracking-[.2em] text-white/35">One connected system</p><h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">Useful enough to keep open.</h2><p className="mt-4 text-white/45">Manual when you want it. Smart when it can save you effort.</p></div>
@@ -117,6 +129,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-7xl px-5 py-10 md:px-8">
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_300px]">
+          <div className="hidden justify-center lg:flex"><AdBanner size="160x600" /></div>
+          <div className="mx-auto w-full max-w-[300px]"><AdBanner size="300x250" /></div>
+        </div>
+      </div>
 
       <section id="security" className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="rounded-[32px] border border-white/8 bg-white/[.025] p-7 md:p-12">
@@ -139,7 +158,17 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-white/7 px-5 py-8 text-xs text-white/30 md:px-8"><span>© 2026 LifeLink</span><span>Web + Android · One connected backend</span></footer>
+      <SmartlinkAd />
+      <div className="mx-auto max-w-7xl px-5 pb-8 md:px-8">
+        <div className="hidden justify-center md:flex"><AdBanner size="468x60" /></div>
+        <div className="mt-6 hidden justify-center xl:flex"><AdBanner size="160x300" /></div>
+      </div>
+
+      <footer className="mx-auto flex max-w-7xl flex-col gap-3 border-t border-white/7 px-5 py-8 text-xs text-white/30 sm:flex-row sm:items-center sm:justify-between md:px-8">
+        <span>© 2026 LifeLink</span>
+        <span>Web + Android · One connected backend</span>
+        <span>Some areas contain ads from third-party advertising partners.</span>
+      </footer>
     </main>
   );
 }
